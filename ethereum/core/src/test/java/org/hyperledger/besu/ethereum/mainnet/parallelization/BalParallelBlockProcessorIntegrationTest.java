@@ -398,6 +398,11 @@ class BalParallelBlockProcessorIntegrationTest {
               BalParallelBlockProcessorIntegrationTest.class.getResource(GENESIS_CONFIG), false);
       ((ObjectNode) genesis.get("config")).put("bogotaTime", 0);
       final ObjectNode alloc = (ObjectNode) genesis.get("alloc");
+      // EIP-8483: Bogota blocks call the PQ registration predeploys
+      alloc.setAll(
+          JsonUtil.objectNodeFromURL(
+              BalParallelBlockProcessorIntegrationTest.class.getResource("eip8483-predeploys.json"),
+              false));
       alloc
           .putObject(SOURCE.toHexString())
           .put("balance", "0x0")
