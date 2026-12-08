@@ -39,14 +39,14 @@ public class RequestContractAddresses {
   /**
    * EIP-8483 validator PQ registration request predeploy. The EIP leaves the address TBD; this is
    * the provisional one of execution-specs, where the EIP-7997 factory deploys the current sys-asm
-   * init code with a zero salt.
+   * init code with the execution-specs#4084 / ethereum-genesis-generator#351 salts.
    */
   public static final Address DEFAULT_PQ_VALIDATOR_REGISTRATION_REQUEST_CONTRACT_ADDRESS =
-      Address.fromHexString("0xF9DEEA4E3482CDACF690D97A3E82C555B73BDDCC");
+      Address.fromHexString("0x0000cb477fCdAFcE22307a89f990BFF8f87795Aa");
 
   /** EIP-8483 builder PQ registration request predeploy, provisional like the validator one. */
   public static final Address DEFAULT_PQ_BUILDER_REGISTRATION_REQUEST_CONTRACT_ADDRESS =
-      Address.fromHexString("0x17D2091847C9B8FCD5E91A7CC31AEED4D8E4C8F0");
+      Address.fromHexString("0x000018973c6adDcd2AbdDE521F97BC7Bc5F4B9a3");
 
   private final Address withdrawalRequestContractAddress;
   private final Address depositContractAddress;

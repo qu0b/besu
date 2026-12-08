@@ -29,7 +29,7 @@
       "comment": "private key and this comment are ignored.  In a real chain, the private key should NOT be stored",
       "balance": "90000000000000000000000"
     },
-    "F9DEEA4E3482CDACF690D97A3E82C555B73BDDCC": {
+    "0000cb477fCdAFcE22307a89f990BFF8f87795Aa": {
       "comment": "EIP-8483 validator PQ registration predeploy (sys-asm#60 f4508ff runtime code), with one registration queued",
       "balance": "0x0",
       "nonce": "0x1",
@@ -43,7 +43,7 @@
         "0x0000000000000000000000000000000000000000000000000000000000000008": "0x6162636465666768696a6b6c6d6e6f7000000000000000000000000000000000"
       }
     },
-    "17D2091847C9B8FCD5E91A7CC31AEED4D8E4C8F0": {
+    "000018973c6adDcd2AbdDE521F97BC7Bc5F4B9a3": {
       "comment": "EIP-8483 builder PQ registration predeploy (sys-asm#60 f4508ff runtime code), with one registration queued",
       "balance": "0x0",
       "nonce": "0x1",
