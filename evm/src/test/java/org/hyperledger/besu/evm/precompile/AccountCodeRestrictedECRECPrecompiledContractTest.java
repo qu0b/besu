@@ -79,6 +79,11 @@ class AccountCodeRestrictedECRECPrecompiledContractTest {
         Arguments.of("no account", null, true),
         Arguments.of("balance only", Bytes.EMPTY, true),
         Arguments.of("delegation designation", DELEGATION, true),
+        Arguments.of(
+            "EIP-7851 ECDSA-disabled delegation",
+            Bytes.concatenate(
+                CodeDelegationHelper.ECDSA_DISABLED_CODE_DELEGATION_PREFIX, DELEGATION.slice(3)),
+            false),
         Arguments.of("contract code", Bytes.fromHexString("0x60006000f3"), false),
         Arguments.of("truncated delegation", DELEGATION.slice(0, 22), false),
         Arguments.of("bare delegation prefix", CodeDelegationHelper.CODE_DELEGATION_PREFIX, false));

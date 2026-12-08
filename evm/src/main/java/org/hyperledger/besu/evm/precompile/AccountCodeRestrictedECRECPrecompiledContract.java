@@ -32,7 +32,8 @@ import org.apache.tuweni.bytes.Bytes;
  * <p>A successful recovery is charged an account access to the recovered address plus a warm code
  * read, warms the address, records it in the EIP-7928 block access list and reads its code. If the
  * account holds code other than an EIP-7702 delegation designation, the call succeeds with empty
- * output. A failed recovery costs only the base fee and touches no state.
+ * output. That includes an EIP-7851 ECDSA-disabled delegation, since EIP-8151 permits exactly the
+ * {@code 0xef0100} prefix. A failed recovery costs only the base fee and touches no state.
  */
 public class AccountCodeRestrictedECRECPrecompiledContract extends ECRECPrecompiledContract {
 
@@ -75,7 +76,7 @@ public class AccountCodeRestrictedECRECPrecompiledContract extends ECRECPrecompi
 
     final Account account = messageFrame.getWorldUpdater().get(address);
     final Bytes code = account == null ? Bytes.EMPTY : account.getCode();
-    if (!code.isEmpty() && !CodeDelegationHelper.hasCodeDelegation(code)) {
+    if (!code.isEmpty() && !CodeDelegationHelper.hasEcdsaEnabledCodeDelegation(code)) {
       return PrecompileContractResult.success(Bytes.EMPTY);
     }
     return recovery;

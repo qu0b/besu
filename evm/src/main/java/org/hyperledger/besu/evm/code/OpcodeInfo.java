@@ -243,7 +243,7 @@ public record OpcodeInfo(
     OpcodeInfo.validOpcode("LOG4", 0xa4, 6, 0, 1),
     OpcodeInfo.unallocatedOpcode(0xa5),
     OpcodeInfo.unallocatedOpcode(0xa6),
-    OpcodeInfo.unallocatedOpcode(0xa7),
+    OpcodeInfo.validOpcode("SETSELFDELEGATE", 0xa7, 1, 1, 1),
     OpcodeInfo.unallocatedOpcode(0xa8),
     OpcodeInfo.unallocatedOpcode(0xa9),
     OpcodeInfo.unallocatedOpcode(0xaa),
